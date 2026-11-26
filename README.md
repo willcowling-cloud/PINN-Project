@@ -1,13 +1,12 @@
 # Physics-Informed Neural Networks (PINNs)
 
-A PyTorch implementation of a Physics-Informed Neural Network for solving partial
-differential equations using automatic differentiation and no labelled interior
-data required. Only the PDE itself and boundary/initial conditions are used to train
-the Neural Network. 
+I decided to conduct this project because of the growing use of PINNs in industry. In particular PINNs are replacing traditional CFD methods in simulation due to rapid simulation run times and minimal setup, allowing engineers to have the freedom to test many more designs before delivering a product.
 
-The network architecture, derivative computation, and training loop are all independent of
-which PDE is being solved. A new PDE can be added by writing a residual function as well
-as any boundary/initial conditions. 
+As a Theoretical Physics student the technology peaked my interest as the predictive model is trained on the underlying physics; it seemed like a great opportunity to apply physics knowledge from my degree to machine learning, an area I was already interested in.
+
+This is a PyTorch implementation of a PINN for solving partial differential equations using automatic differentiation, no labelled interior data is required. Only the PDE itself and boundary/initial conditions are used to train the Neural Network. 
+
+The network architecture, derivative computation, and training loop are all independent of which PDE is being solved. A new PDE can be added by writing a residual function as well as any boundary/initial conditions. 
 
 ---
 
