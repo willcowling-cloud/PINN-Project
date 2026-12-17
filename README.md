@@ -69,7 +69,7 @@ becomes weighted so that later time regions only contribute to the loss once ear
 have converged. I implemented this by splitting the collocation points into bucketed time regions and multiplying 
 each buckets loss by `exp(-ε · cumulative loss of earlier buckets)`.
 
-**Finding:** causal training did not result in noticeable improvement for this equation
+**Results:** causal training did not result in noticeable improvement for this equation
 (0.718% vs 0.622%). This is most likely due to the heat equation solution being smooth with no discontinuities, 
 as well as the already low error before testing.
 
@@ -126,7 +126,7 @@ These experiments demonstrate that collocation point placement has a substantial
 - The Navier-Stokes equations would be interesting to study using this PINN architecture.
 
 ## Use of LLMs
-I wrote the model architecture, training loop and data generation by hand, after learning from YouTube videos and research papers, 
+I wrote the model architecture, training loop and data generation by hand, after learning from YouTube videos and research papers.
 
 I used Claude to create an initial draft of the causal training code, to test if the method would work for my model. After seeing positive results I went back and rewrote the code to ensure that I understood it and could adapt it based on the problem. Claude was also used to create the visualise.py script. 
 
