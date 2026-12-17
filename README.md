@@ -17,10 +17,9 @@ This is a PyTorch implementation of a PINN for solving partial differential equa
 | Burgers' equation (shock) | 5.65% | Causal training applied |
 
 Three PDEs were solved, each introducing a new challenge:
-1. Heat equation with source, as a first test.
-2. Heat equation no source - fast exponential decay — a known
-   PINN difficulty, investigated via causal loss-weighting.
-3. The nonlinear, shock-forming Burgers' equation — validated against the
+1. Heat equation with source. Used as a first test.
+2. Heat equation no source. The solution results in fast exponential decay which is a known PINNs training difficulty, investigated via causal training.
+3. The nonlinear, shock-forming Burgers' equation. Validated against the
    benchmark reference from Raissi et al.'s original PINN paper. Relative error improved
    significantly using causal training.
 
@@ -34,7 +33,7 @@ $$u(-1,t) = u(1,t) = 0, \qquad u(x,0) = \sin(\pi x)$$
 
 Exact solution: $u(x,t) = e^{-t}\sin(\pi x)$.
 
-This PDE served as the initial baseline. The function is smooth. The source term gives the solution a slower exponential decay.
+This PDE served as the initial baseline. The function is smooth and the source term gives the solution a slower exponential decay.
 Training converges reliably.
 
 **Result:** 0.258% relative L2 error (Adam + L-BFGS, 10000 collocation points).
@@ -51,8 +50,8 @@ $$u(-1,t) = u(1,t) = 0, \qquad u(x,0) = \sin(\pi x)$$
 Exact solution: $u(x,t) = e^{-\pi^2 t}\sin(\pi x)$ — decaying roughly 10x faster
 than the source case.
 
-This case exposed a known PINN difficulty: due to the fast exponential decay the optimiser
-has little incentive to fit the later time points due their small magnitude. 
+This equation exposed a known PINN difficulty: due to the fast exponential decay there is 
+little incentive in the loss function to fit the later time points due their small magnitude. 
 The error map below shows the relative error between the PINN and the exact solution. 
 
 <p align="center">
@@ -67,7 +66,7 @@ The error map below shows the relative error between the PINN and the exact solu
 **Causal training** following Wang et al.,
 *"Respecting Causality for Training Physics-Informed Neural Networks."* the PDE loss
 becomes weighted so that later time regions only contribute to the loss once earlier regions
-have converged. Implemented by splitting the collocation points into bucketed time regions and multiplying 
+have converged. I implemented this by splitting the collocation points into bucketed time regions and multiplying 
 each buckets loss by `exp(-ε · cumulative loss of earlier buckets)`.
 
 **Finding:** causal training did not result in noticeable improvement for this equation
@@ -81,7 +80,7 @@ as well as the already low error before testing.
 $$u_t + u \cdot u_x = \nu\, u_{xx}, \quad x \in [-1,1],\ t \in [0,1]$$
 $$u(-1,t) = u(1,t) = 0, \qquad u(x,0) = -\sin(\pi x)$$
 
-($\nu = 0.01/\pi$ — the standard benchmark viscosity, producing a steep moving shock.)
+($\nu = 0.01/\pi$ — I used the standard benchmark viscosity which produces a steep shockwave.)
 
 Burgers' equation has no closed-form solution; results are validated against the computed benchmark reference solution from Raissi et al.'s original PINN paper (`burgers_shock.mat`).
 
@@ -111,9 +110,7 @@ Using causal training (ε = 0.2, 10 time buckets) reduced the mean relative L2 e
 
 ### Comparing sampling strategies
 
-Finally, I investigated whether combining LHS sampling with causal training would produce further improvements.
-
-Interestingly, the combination increased the mean relative L2 error to **8.67% ± 4.17%**, compared with 5.65% using causal training with uniform random sampling alone.
+Finally, I investigated whether combining LHS sampling with causal training would produce further improvements. Interestingly, the combination increased the mean relative L2 error to **8.67% ± 4.17%**, compared with 5.65% using causal training with uniform random sampling alone.
 
 These experiments demonstrate that collocation point placement has a substantial influence on PINN performance, particularly for solutions containing sharp gradients. While LHS improved standard PINN performance, causal training provided the largest overall improvement and combining the two approaches did not produce any additional benefit.
 
@@ -132,7 +129,7 @@ These experiments demonstrate that collocation point placement has a substantial
 - For each equation, investigating how to reduce training randomness between different seeds
   with different starting parameters. 
 - Extending to a 2D spatial domain (e.g. 2D heat equation).
-- Navier-Stokes equations would be interesting to study using this PINN architecture.
+- The Navier-Stokes equations would be interesting to study using this PINN architecture.
 
 ## References
 
