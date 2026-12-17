@@ -13,7 +13,7 @@ This is a PyTorch implementation of a PINN for solving partial differential equa
 | Equation | Relative L2 Error Achieved | Notes |
 |---|---|---|
 | Heat equation (with source) | 0.258% | Baseline case |
-| Heat equation (no source) | 0.618% | Known PINN difficulty — see below |
+| Heat equation (no source) | 0.618% | Known PINN difficulty |
 | Burgers' equation (shock) | 5.65% | Causal training applied |
 
 Three PDEs were solved, each introducing a new challenge:
