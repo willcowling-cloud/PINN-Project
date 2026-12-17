@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch.autograd as autograd
 
 class PINN(nn.Module):
-    def __init__(self):
+    def __init__(self):        # Neural Network Architecture
         super().__init__()
         self.loss_function = nn.MSELoss(reduction = 'mean')
         self.layer1 = nn.Linear(2,32)
@@ -24,12 +24,12 @@ class PINN(nn.Module):
         x = self.layer5(x)
         return x
 
-    def BCloss(self,x_bc, y_bc):
+    def BCloss(self,x_bc, y_bc):        # Loss from boundary conditions
         BC_prediction = self.forward(x_bc)
         BC_loss = self.loss_function(BC_prediction,y_bc)
         return BC_loss
 
-    def ICloss(self,x_ic, y_ic):
+    def ICloss(self,x_ic, y_ic):        # Loss from initial conditions
         IC_prediction = self.forward(x_ic)
         IC_loss = self.loss_function(IC_prediction,y_ic)
         return IC_loss
@@ -38,11 +38,11 @@ class PINN(nn.Module):
         derivatives = {}
 
         for index, name in enumerate(var_names):
-            # Step 1: get the first derivative w.r.t. chosen column
+            # First get the first derivative with respect to the chosen column
             first = autograd.grad(u, g, torch.ones_like(u), retain_graph=True, create_graph=True)[0][:, [index]]
             derivatives[f'u_{name}'] = first
 
-            # Step 2: differentiate the same column again, for 2nd derivative
+            # Next differentiate the same column again for the 2nd derivative
             second = autograd.grad(first, g, torch.ones_like(first), retain_graph=True, create_graph=True)[0][:, [index]]
             derivatives[f'u_{name}{name}'] = second
 
@@ -50,17 +50,17 @@ class PINN(nn.Module):
 
     def causal_PDEloss(self, col_points, residual_fn, var_names, n_buckets=10, eps=1.0):
         g = col_points.clone().requires_grad_(True)
-        u = self.forward(g)
-        derivs = self.Calc_derivatives(u, g, var_names)
+        u = self.forward(g)    # Predicts solution
+        derivs = self.Calc_derivatives(u, g, var_names)    #Required derivatives for PDE
         residual = residual_fn(g, u, derivs)
-        # Square residual, to create loss at each point, don't need to track gradient for this
+        # Square residual, to create loss at each point
         pointwise_loss = residual**2
 
         t_vals = g[:, -1]
-        bucket_edges = torch.linspace(0, 1, n_buckets + 1)
+        bucket_edges = torch.linspace(0, 1, n_buckets + 1)    # Create time buckets evenly distributed
         bucket_losses = []
 
-        for i in range(n_buckets):
+        for i in range(n_buckets):        # Calculate average loss per bucket
             if i == n_buckets - 1:
                 mask = (t_vals >= bucket_edges[i]) & (t_vals <= bucket_edges[i + 1])
             else:
@@ -71,7 +71,7 @@ class PINN(nn.Module):
             else:
                 bucket_losses.append(torch.tensor(0.0))
 
-        bucket_losses = torch.stack(bucket_losses)
+        bucket_losses = torch.stack(bucket_losses)    # combines the list of individual bucket losses into a single 1D tensor, shape (n_buckets,0)
 
         # zero_shift so that bucket 0 always gets cumulative_loss = 0
         zero_shift = torch.zeros(1)
