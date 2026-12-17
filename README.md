@@ -82,21 +82,15 @@ $$u(-1,t) = u(1,t) = 0, \qquad u(x,0) = -\sin(\pi x)$$
 
 ($\nu = 0.01/\pi$ — I used the standard benchmark viscosity which produces a steep shockwave.)
 
-Burgers' equation has no closed-form solution; results are validated against the computed benchmark reference solution from Raissi et al.'s original PINN paper (`burgers_shock.mat`).
-
-### Shock formation
-
-A steep gradient develops around $x=0$, at approximately $t=0.3$. This discontinuity is particularly difficult for PINNs to reproduce accurately, resulting in a large vertical band of prediction relative error.
+- Burgers' equation has no closed-form solution; results are validated against the computed benchmark reference solution from Raissi et al.'s original PINN paper (`burgers_shock.mat`).
+- A steep gradient develops around $x=0$, at approximately $t=0.3$. This discontinuity is particularly difficult for PINNs to reproduce accurately, resulting in a large vertical band of prediction relative error.
 
 ### Baseline performance
 
-Initial experiments using uniform random collocation point sampling produced a relative L2 error of 22.976%.
-
-Further testing across five different collocation point seeds revealed large variations in the PINNs performance, with a mean relative L2 error of **27.48% ± 26.64%** (10,000 collocation points).
+- Initial experiments using uniform random collocation point sampling produced a relative L2 error of 22.976%.
+- Further testing across five different collocation point seeds revealed large variations in the PINNs’ performance, with a mean relative L2 error of **27.48% ± 26.64%** (10,000 collocation points).
 
 ### Improving training performance
-
-Given the difficulty of resolving the steep shock, I investigated the following two approaches for improving PINN performance:
 
 **1. Latin Hypercube Sampling (LHS)**
 
@@ -108,7 +102,7 @@ I then implemented causal loss-weighting, using the same approach that I had att
 
 Using causal training (ε = 0.2, 10 time buckets) reduced the mean relative L2 error to **5.65% ± 3.52%** across five seeds. The best result in this experiment was 2.26%.
 
-### Comparing sampling strategies
+### Combining strategies
 
 Finally, I investigated whether combining LHS sampling with causal training would produce further improvements. Interestingly, the combination increased the mean relative L2 error to **8.67% ± 4.17%**, compared with 5.65% using causal training with uniform random sampling alone.
 
@@ -130,6 +124,13 @@ These experiments demonstrate that collocation point placement has a substantial
   with different starting parameters. 
 - Extending to a 2D spatial domain (e.g. 2D heat equation).
 - The Navier-Stokes equations would be interesting to study using this PINN architecture.
+
+## Use of LLMs
+I wrote the model architecture, training loop and data generation by hand, after learning from YouTube videos and research papers, 
+
+I used Claude to create an initial draft of the causal training code, to test if the method would work for my model. After seeing positive results I went back and rewrote the code to ensure that I understood it and could adapt it based on the problem. Claude was also used to create the visualise.py script. 
+
+
 
 ## References
 
