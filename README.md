@@ -1,6 +1,6 @@
 # Physics-Informed Neural Networks (PINNs)
 
-I decided to conduct this project because of the growing use of PINNs in industry. In particular, PINNs are used alongside traditional CFD methods in simulation as they provide rapid simulation run times, allowing engineers to have the freedom to test many more designs before delivering a product.
+I decided to conduct this project because of the growing use of PINNs in industry. In particular, PINNs are used alongside traditional numerical solvers in simulation as they provide rapid simulation run times, allowing engineers to have the freedom to test many more designs before delivering a product.
 
 As a Theoretical Physics student the technology peaked my interest as the predictive model is trained on the underlying physics; it seemed like a great opportunity to apply physics knowledge from my degree to machine learning, an area I was already interested in.
 
@@ -24,23 +24,6 @@ Three PDEs were solved, each introducing a new challenge:
    benchmark reference from Raissi et al.'s original PINN paper. Relative error improved
    significantly using causal training.
 
-### Project structure
-```
-src/
-  model.py          # PINN architecture, derivative calculation, total loss function
-  model_causal.py   # model.py variant with causal loss-weighting
-  data.py           # boundary/initial/collocation point generating functions
-  train.py           # training loop (Adam + L-BFGS)
-  train_causal.py    # train.py variant with causal loss-weighting
-  evaluate.py        # exact solutions, relative error function
-  visualize.py        # animation utilities (created using Claude AI)
-notebooks/
-  heat_with_source.ipynb
-  heat_no_source.ipynb
-  Burger's_equation.ipynb
-data/
-   burgers_shock.mat   # benchmark reference solution from Raissi et al.'s original PINN paper
-```
 
 ---
 
