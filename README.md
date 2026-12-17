@@ -18,7 +18,7 @@ This is a PyTorch implementation of a PINN for solving partial differential equa
 
 Three PDEs were solved, each introducing a new challenge:
 1. Heat equation with source. Used as a first test.
-2. Heat equation no source. The solution results in fast exponential decay which is a known PINNs training difficulty, investigated via causal training.
+2. Heat equation no source. The solution results in fast exponential decay which is a known PINN training difficulty, investigated using causal training.
 3. The nonlinear, shock-forming Burgers' equation. Validated against the
    benchmark reference from Raissi et al.'s original PINN paper. Relative error improved
    significantly using causal training.
@@ -96,7 +96,7 @@ Further testing across five different collocation point seeds revealed large var
 
 ### Improving training performance
 
-Given the difficulty of resolving the steep shock, I investigated two approaches to improving PINN performance:
+Given the difficulty of resolving the steep shock, I investigated the following two approaches for improving PINN performance:
 
 **1. Latin Hypercube Sampling (LHS)**
 
